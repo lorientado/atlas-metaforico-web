@@ -27,7 +27,7 @@ Aplicación Next.js App Router preparada para GitHub + Vercel, con Supabase como
 npm install
 ```
 
-2. Crea `.env.local` a partir de `.env.example`:
+2. Crea `.env.local` a partir de `.env.example` se queres sobrescribir o proxecto público por defecto:
 
 ```bash
 cp .env.example .env.local
@@ -39,6 +39,8 @@ cp .env.example .env.local
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 ```
+
+O repo xa inclúe `.env.production` co proxecto público usado por GitHub Pages. Esas dúas variables son credenciais públicas de cliente e non requiren GitHub Secrets.
 
 4. Aplica a migración SQL en Supabase:
 
@@ -62,6 +64,7 @@ npm run dev
 - As vistas que antes eran rutas dinámicas pasaron a query params porque GitHub Pages non resolve slugs dinámicos de usuario.
 - Inclúese workflow en `.github/workflows/deploy-pages.yml`.
 - O workflow calcula automaticamente o `basePath` correcto para repo de proxecto ou repo `usuario.github.io`.
+- O build de Pages le as variables públicas desde `.env.production`, así que non depende de `NEXT_PUBLIC_SUPABASE_URL` nin `NEXT_PUBLIC_SUPABASE_ANON_KEY` en GitHub Secrets.
 
 ## Notas técnicas
 
